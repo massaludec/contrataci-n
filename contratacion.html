@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Más Salud - Primero tu bienestar</title>
+    <!-- Google Fonts: Añadí 'Great Vibes' para la letra cursiva idéntica a la imagen -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        /* COLORES EXTRAIDOS DEL LOGO, FLYER Y NUEVA PORTADA */
+        :root {
+            --celeste: #008b9c; /* Turquesa oscuro para el texto "Historias reales" */
+            --celeste-claro: #26c6da;
+            --verde: #8bc34a; /* Verde para "de bienestar" */
+            --azul-oscuro: #0d3b66;
+            --gris-texto: #666666;
+            --blanco: #ffffff;
+            --fondo-claro: #f4f9f9;
+            --amarillo-punto: #ffc107;
+            --texto: #333333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--texto);
+            background-color: var(--fondo-claro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--azul-oscuro); }
+
+        /* HEADER */
+        header {
+            background: var(--blanco);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo img { height: 60px; } /* Tu logo va en img/logo.png */
+        nav a { text-decoration: none; color: var(--azul-oscuro); font-weight: 500; margin-left: 20px; transition: color 0.3s; }
+        nav a:hover { color: var(--verde); }
+
+        /* =========================================
+           NUEVA SECCIÓN HERO (COPIA DE LA IMAGEN)
+           ========================================= */
+        .hero {
+            position: relative;
+            /* Aquí va tu imagen de la doctora. El degradado blanco a transparente asegura que el texto se lea perfecto en el lado izquierdo */
+            background: linear-gradient(to right, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0) 100%), url('img/lui.png') center/cover;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; /* Texto alineado a la izquierda */
+            padding: 0 10%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            text-align: left;
+            margin-top: -50px; /* Sube un poco para dar espacio a la barra inferior */
+        }
+
+        /* Tipografía idéntica a la imagen */
+        .titulo-1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--celeste);
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: -15px;
+            font-weight: 700;
+        }
+
+        .titulo-2 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--verde);
+            font-size: 6rem;
+            line-height: 1;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8); /* Para resaltar un poco */
+        }
+
+        .titulo-3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--gris-texto);
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-top: 5px;
+            margin-bottom: 30px;
+        }
+
+        .btn-principal {
+            background: var(--celeste);
+            color: var(--blanco);
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: background 0.3s transform 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0, 139, 156, 0.3);
+        }
+        .btn-principal:hover { background: #007280; transform: translateY(-2px); }
+
+        /* Barra Inferior: Desentoxica - Regula - Suplementa */
+        .hero-features {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to right, #009fe3, var(--verde));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 20px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--blanco);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .feature-item svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: var(--blanco);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .feature-dot {
+            color: var(--amarillo-punto);
+            font-size: 1.5rem;
+            line-height: 0;
+        }
+
+        /* =========================================
+           RESTO DE LA PÁGINA (SERVICIOS, EQUIPO, EMPLEO)
+           ========================================= */
+
+        /* SERVICIOS */
+        .servicios { padding: 80px 20px; text-align: center; }
+        .servicios h2 { font-size: 2.5rem; margin-bottom: 40px; color: var(--celeste); }
+        .grid-servicios { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .card-servicio { background: var(--blanco); padding: 30px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-bottom: 5px solid var(--celeste-claro); transition: transform 0.3s; }
+        .card-servicio:hover { transform: translateY(-10px); border-bottom: 5px solid var(--verde); }
+        .card-servicio h3 { color: var(--celeste); margin-bottom: 15px; }
+
+        /* EQUIPO */
+        .equipo { background: var(--blanco); padding: 80px 20px; text-align: center; }
+        .equipo h2 { font-size: 2.5rem; margin-bottom: 40px; color: var(--verde); }
+        .grid-equipo { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .card-equipo { padding: 20px; border: 1px solid #eee; border-radius: 15px; transition: transform 0.3s; }
+        .card-equipo:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .card-equipo img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 3px solid var(--celeste-claro); }
+        .card-equipo h3 { font-size: 1.2rem; }
+        .card-equipo p { color: #666; font-size: 0.9rem; margin-top: 5px; }
+
+        /* RECLUTAMIENTO INNOVADOR */
+        .empleo { background: url('https://iestheticcem.com/wp-content/uploads/2022/12/terapia-thai-co-2.jpg') center/cover; background-attachment: fixed; color: var(--blanco); padding: 80px 20px; position: relative; }
+        .empleo::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(13, 59, 102, 0.7); z-index: 1; }
+        .empleo-container { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); padding: 40px; border-radius: 20px; border-left: 5px solid var(--verde); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .empleo h2 { color: var(--celeste-claro); margin-bottom: 15px; font-size: 2.5rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+        .alerta-sede { background: rgba(255,255,255,0.15); padding: 10px 15px; border-radius: 8px; font-size: 0.95rem; margin-bottom: 20px; border-left: 4px solid var(--celeste-claro); }
+        .empleo h3 { color: var(--blanco); margin-top: 25px; margin-bottom: 15px; font-size: 1.3rem; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 10px; }
+        .empleo p, .empleo ul { font-size: 1.05rem; margin-bottom: 15px; }
+        .empleo ul { margin-left: 20px; }
+        .empleo li { margin-bottom: 10px; }
+        .correo-destacado { background: var(--verde); display: inline-block; padding: 12px 25px; border-radius: 10px; font-weight: bold; margin-top: 15px; color: var(--azul-oscuro); font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        /* UBICACION */
+        .ubicacion { padding: 80px 20px; text-align: center; }
+        .ubicacion h2 { margin-bottom: 15px; color: var(--celeste); }
+        .ubicacion p { max-width: 800px; margin: 0 auto 30px auto; font-size: 1.1rem; }
+        .map-container iframe { width: 100%; max-width: 1000px; height: 450px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        /* WHATSAPP FLOTANTES */
+        .whatsapp-float { position: fixed; right: 20px; display: flex; align-items: center; background: #25D366; color: white; padding: 10px 15px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 1000; transition: transform 0.3s; font-weight: bold; font-size: 0.9rem; }
+        .whatsapp-float:hover { transform: scale(1.05); }
+        .wa-gerencia { bottom: 80px; }
+        .wa-atencion { bottom: 20px; }
+        .whatsapp-float img { width: 24px; height: 24px; margin-right: 8px; filter: brightness(0) invert(1); }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+            .hero { padding: 0 5%; justify-content: center; text-align: center; background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://iestheticcem.com/wp-content/uploads/2022/12/terapia-thai-co-2.jpg') center/cover; }
+            .hero-content { text-align: center; margin-top: -80px; }
+            .titulo-1 { font-size: 3.5rem; }
+            .titulo-2 { font-size: 4.5rem; }
+            .hero-features { padding: 10px; gap: 15px; }
+            .feature-item { font-size: 0.9rem; }
+            .feature-dot { display: none; } /* Oculta los puntos en móvil para ahorrar espacio */
+            header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA -->
+    <header>
+        <div class="logo">
+            <img src="img/logo.png" alt="Más Salud Logo"> 
+        </div>
+        <nav>
+            <a href="#servicios">Servicios</a>
+            <a href="#equipo">Equipo Médico</a>
+            <a href="#empleo">¡Únete al Equipo!</a>
+            <a href="#ubicacion">Ubicación</a>
+        </nav>
+    </header>
+
+    <!-- NUEVA HERO SECTION (ESTILO IMAGEN) -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="titulo-1">Historias reales</div>
+            <div class="titulo-2">de bienestar</div>
+            <div class="titulo-3">comienzan aquí.</div>
+            <a href="#servicios" class="btn-principal">Descubre Nuestros Servicios</a>
+        </div>
+
+        <!-- BARRA INFERIOR DEGRADADA -->
+        <div class="hero-features">
+            <div class="feature-item">
+                <!-- Icono de Gota -->
+                <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                DESENTOXICA
+            </div>
+            <div class="feature-dot">•</div>
+            <div class="feature-item">
+                <!-- Icono de Flechas (Ciclo/Regula) -->
+                <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M7 22l-4-4 4-4M21 6v3a9 9 0 0 1-9 9H3M3 18v-3a9 9 0 0 1 9-9h9"/></svg>
+                REGULA
+            </div>
+            <div class="feature-dot">•</div>
+            <div class="feature-item">
+                <!-- Icono de Hoja -->
+                <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13v-5h5a7 7 0 0 1 7 7v5h-5zM11 20v4M7 16l4-4"/></svg>
+                SUPLEMENTA
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="servicios">
+        <h2>Servicios Especializados</h2>
+        <div class="grid-servicios">
+            <div class="card-servicio">
+                <h3>Terapia Física</h3>
+                <p>Recupera tu movilidad y mejora tu calidad de vida con rehabilitación integral.</p>
+            </div>
+            <div class="card-servicio">
+                <h3>Fármacos Biológicos</h3>
+                <p>Tratamientos avanzados y naturales para restaurar tu bienestar desde el interior.</p>
+            </div>
+            <div class="card-servicio">
+                <h3>Sueroterapia</h3>
+                <p>Hidratación y revitalización celular con vitaminas esenciales para tu cuerpo.</p>
+            </div>
+            <div class="card-servicio">
+                <h3>Nutrición Clínica</h3>
+                <p>Alimentación consciente que previene enfermedades y transforma tu salud.</p>
+            </div>
+            <div class="card-servicio">
+                <h3>Dermatología</h3>
+                <p>Cuidado clínico especializado para mantener tu piel sana y radiante.</p>
+            </div>
+            <div class="card-servicio">
+                <h3>Medicina General</h3>
+                <p>Atención primaria y diagnóstico integral para cuidar de toda tu familia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo" class="equipo">
+        <h2>Nuestro Equipo Profesional</h2>
+        <div class="grid-equipo">
+            <div class="card-equipo">
+                <img src="img/1.png" alt="Luis Cuvi">
+                <h3>Luis Cuvi</h3>
+                <p>Abogado y Estudiante de Medicina</p>
+            </div>
+            <div class="card-equipo">
+                <img src="img/2.png" alt="Cristina Quille">
+                <h3>Cristina Quille</h3>
+                <p>Naturópata Especializada</p>
+            </div>
+            <div class="card-equipo">
+                <img src="img/3.png" alt="Andrés Quille">
+                <h3>Ing. Andrés Quille</h3>
+                <p>Marketing y Atención al Cliente</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFERTA LABORAL INNOVADORA -->
+    <section id="empleo" class="empleo">
+        <div class="empleo-container">
+            <h2>🚀 ¡Únete a nuestro equipo! (Cero CVs tradicionales)</h2>
+            <div class="alerta-sede">
+                <strong>📍 IMPORTANTE:</strong> Aunque nuestro centro atiende a pacientes de diversas ciudades (Guaranda, Guamote, etc.), esta vacante de empleo es <strong>estrictamente para trabajar de forma presencial en nuestra sede física de Guaranda</strong>. Requerimos postulantes de la ciudad o zonas muy cercanas.
+            </div>
+            
+            <p>¿Cansado de enviar currículums que nadie lee? En <strong>Más Salud</strong> buscamos talento, pasión y actitud. Buscamos a un/a apasionado/a (hombre o mujer) por las <strong>Terapias Alternativas y Rehabilitación Física</strong>.</p>
+            <p>Si tienes iniciativa, eres autodidacta y te encanta aprender (incluso si actualmente sabes poco del área), nosotros te formaremos como aplicador/a o ayudante en sueroterapia y valoración física.</p>
+            
+            <h3>🎬 Tu Reto para Aplicar (El Video Pitch):</h3>
+            <p>No queremos un papel. Graba un video corto con tu celular respondiendo a estas 3 preguntas:</p>
+            <ul>
+                <li><strong>1. Introducción:</strong> Preséntate, salúdanos (¡Nos encantaría que incluyas un saludo o despedida en Kichwa como <em>Alli puncha</em>!) y cuéntanos exactamente qué carrera o formación estudiaste.</li>
+                <li><strong>2. Reto Profesional:</strong> ¿Cómo abordarías y generarías confianza en un paciente incrédulo o con poco conocimiento sobre terapias alternativas, que además llega con mucho dolor físico y tiene miedo al tratamiento?</li>
+                <li><strong>3. Motivación Personal:</strong> ¿Qué es lo que te motiva a trabajar en el área de la salud y ser autodidacta para aprender cosas nuevas todos los días?</li>
+            </ul>
+
+            <h3>📋 Condiciones y Fechas (Junio 2026):</h3>
+            <ul>
+                <li><strong>Jornada:</strong> Lunes a Viernes de 8:00 AM a 6:00 PM. Sábados hasta las 2:00 PM. (Tiempo completo).</li>
+                <li><strong>Sueldo:</strong> A convenir. Contarás con un ingreso considerable y escalable acorde a tu empeño, aprendizaje y compromiso.</li>
+                <li><strong>Entrevistas Presenciales:</strong> Sábado 06 y Sábado 13 de Junio de 2026 a las 3:00 PM (En el local).</li>
+                <li><strong>Inicio de Jornada:</strong> Lunes 15 de Junio de 2026 (De 8:00 AM a 6:00 PM).</li>
+            </ul>
+
+            <h3>✉️ ¿Cómo enviar tu video?</h3>
+            <p>Envíanos un correo con tu video adjunto a nuestra dirección oficial. En el asunto escribe: <strong>"Solicitud de empleo - [Tu Nombre]"</strong>. En el cuerpo del correo añade un mensaje corto, por ejemplo: <em>"Hola equipo de Más Salud. Adjunto mi video de postulación. Tengo mucha iniciativa para aprender. ¡Espero su amable atención!"</em></p>
+            
+            <div class="correo-destacado">massaludec23@gmail.com</div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section id="ubicacion" class="ubicacion">
+        <h2>Ubicación de la Clínica</h2>
+        <p>Nuestro centro físico principal está ubicado en <strong>Guaranda</strong> (Calle Azuay y 23 de abril, Ciudadela Bella vista, junto al mercado 24 de mayo), pero abrimos nuestras puertas a pacientes de <strong>Guamote</strong> y todos los alrededores.</p>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d997.0706610837842!2d-78.99592485119356!3d-1.589735237427774!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sec!4v1780697037305!5m2!1ses!2sec" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0;"></iframe>
+        </div>
+    </section>
+
+    <!-- CHATS FLOTANTES -->
+    <a href="https://wa.me/593939922608?text=Hola%20Gerencia%20M%C3%A1s%20Salud,%20deseo%20hablar%20sobre%20un%20tema%20comercial/laboral." class="whatsapp-float wa-gerencia" target="_blank">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M12.031 0C5.394 0 .004 5.385.004 12.023c0 2.118.552 4.184 1.599 6.002L.03 23.992l6.126-1.605c1.761.968 3.757 1.48 5.875 1.48h.001c6.634 0 12.023-5.388 12.023-12.026C24.055 5.385 18.665 0 12.031 0zm0 21.871h-.001c-1.794 0-3.551-.482-5.093-1.396l-.365-.216-3.784.992.999-3.69-.237-.377a9.923 9.923 0 01-1.524-5.161c0-5.5 4.477-9.975 9.983-9.975 5.503 0 9.979 4.476 9.979 9.975 0 5.501-4.476 9.848-9.957 9.848zm5.474-7.48c-.3-.151-1.776-.878-2.052-.979-.276-.1-.477-.151-.677.151-.201.302-.777.979-.953 1.18-.175.201-.351.226-.651.075-.3-.151-1.267-.468-2.414-1.492-.892-.796-1.495-1.778-1.671-2.08-.175-.302-.019-.465.131-.615.135-.135.301-.352.451-.527.151-.176.201-.302.301-.503.101-.201.05-.377-.025-.528-.075-.151-.677-1.63-.928-2.233-.243-.588-.491-.508-.677-.517-.175-.008-.376-.008-.577-.008-.201 0-.527.075-.803.376-.276.302-1.053 1.03-1.053 2.513 0 1.483 1.078 2.915 1.228 3.116.151.201 2.124 3.242 5.143 4.544 2.158.932 2.871.748 3.323.698.537-.06 1.776-.726 2.027-1.428.251-.702.251-1.304.176-1.428-.075-.126-.276-.201-.577-.352z'/></svg>" alt="WA">
+        Chat Gerente
+    </a>
+    <a href="https://wa.me/593985150457?text=Hola%20Atenci%C3%B3n%20al%20Cliente%20M%C3%A1s%20Salud,%20me%20gustar%C3%ADa%20agendar%20una%20cita%20o%20hacer%20una%20consulta." class="whatsapp-float wa-atencion" target="_blank">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M12.031 0C5.394 0 .004 5.385.004 12.023c0 2.118.552 4.184 1.599 6.002L.03 23.992l6.126-1.605c1.761.968 3.757 1.48 5.875 1.48h.001c6.634 0 12.023-5.388 12.023-12.026C24.055 5.385 18.665 0 12.031 0zm0 21.871h-.001c-1.794 0-3.551-.482-5.093-1.396l-.365-.216-3.784.992.999-3.69-.237-.377a9.923 9.923 0 01-1.524-5.161c0-5.5 4.477-9.975 9.983-9.975 5.503 0 9.979 4.476 9.979 9.975 0 5.501-4.476 9.848-9.957 9.848zm5.474-7.48c-.3-.151-1.776-.878-2.052-.979-.276-.1-.477-.151-.677.151-.201.302-.777.979-.953 1.18-.175.201-.351.226-.651.075-.3-.151-1.267-.468-2.414-1.492-.892-.796-1.495-1.778-1.671-2.08-.175-.302-.019-.465.131-.615.135-.135.301-.352.451-.527.151-.176.201-.302.301-.503.101-.201.05-.377-.025-.528-.075-.151-.677-1.63-.928-2.233-.243-.588-.491-.508-.677-.517-.175-.008-.376-.008-.577-.008-.201 0-.527.075-.803.376-.276.302-1.053 1.03-1.053 2.513 0 1.483 1.078 2.915 1.228 3.116.151.201 2.124 3.242 5.143 4.544 2.158.932 2.871.748 3.323.698.537-.06 1.776-.726 2.027-1.428.251-.702.251-1.304.176-1.428-.075-.126-.276-.201-.577-.352z'/></svg>" alt="WA">
+        Atención Cliente
+    </a>
+
+</body>
+</html>
